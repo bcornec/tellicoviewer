@@ -20,8 +20,8 @@ android {
         applicationId         = "org.hyper_linux.tellicoviewer"
         minSdk                = 26   // Android 8 (2017) : bon équilibre couverture/modernité
         targetSdk             = 34
-        versionCode           = 32
-        versionName           = "1.1.28"
+        versionCode           = 33
+        versionName           = "1.1.29"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -69,6 +69,8 @@ android {
         release {
             isMinifyEnabled   = true    // ProGuard/R8 : minification + obfuscation
             isShrinkResources = true
+            // Builds reproductibles : pas d'info git (META-INF/version-control-info.textproto)
+            vcsInfo.include   = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -92,6 +94,12 @@ android {
         warningsAsErrors = false
         // Désactiver les checks qui ne s'appliquent pas à une app usage perso/F-Droid
         disable += setOf("GoogleAppIndexingWarning", "MissingTranslation")
+    }
+
+    // F-Droid : ne pas inclure le bloc « dependency metadata » chiffré par Google
+    dependenciesInfo {
+        includeInApk    = false
+        includeInBundle = false
     }
 
     buildFeatures {
@@ -123,11 +131,6 @@ android {
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
-        }
-    }
-    tasks.whenTaskAdded {
-        if (name.contains("ArtProfile")) {
-            enabled = false
         }
     }
 }
@@ -198,4 +201,10 @@ dependencies {
     androidTestImplementation(libs.compose.ui.test.junit4)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
+}
+
+// Builds reproductibles : les baseline profiles (assets/dexopt/baseline.prof)
+// ne sont pas déterministes d'une machine à l'autre.
+tasks.whenTaskAdded {
+    if (name.contains("ArtProfile")) enabled = false
 }
