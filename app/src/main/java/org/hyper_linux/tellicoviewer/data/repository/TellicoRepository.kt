@@ -132,8 +132,10 @@ class TellicoRepository @Inject constructor(
 
             val collection = result.collection
 
-            // Resolve the external images directory (e.g. Livres_files/).
-            val imageBasePath = resolveImageBasePath(uri, collection.title)
+            // Keep the images folder chosen by the user on re-import; otherwise
+            // try to auto-detect a readable "<name>_files/" folder.
+            val imageBasePath = existingByPath?.imageBasePath
+                ?: resolveImageBasePath(uri, collection.title)
 
             // Insert into Room database.
             val collectionId = insertCollectionToDb(
@@ -393,7 +395,9 @@ class TellicoRepository @Inject constructor(
                 for (candidate in candidates) {
                     val imagesDir = java.io.File(dir, candidate)
                     Log.d(TAG, "Cherche images dans : ${imagesDir.absolutePath} → exists=${imagesDir.exists()}")
-                    if (imagesDir.exists() && imagesDir.isDirectory) {
+                    // Without storage permission, only accept a folder we can actually read.
+                    if (imagesDir.isDirectory && imagesDir.canRead() &&
+                        imagesDir.listFiles()?.any { it.canRead() } == true) {
                         Log.i(TAG, "Répertoire images trouvé : ${imagesDir.absolutePath}")
                         return imagesDir.absolutePath
                     }

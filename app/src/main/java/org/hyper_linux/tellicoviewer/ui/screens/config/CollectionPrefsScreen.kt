@@ -1,5 +1,8 @@
 package org.hyper_linux.tellicoviewer.ui.screens.config
 
+import android.content.Intent
+import android.net.Uri
+import android.provider.DocumentsContract
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -14,6 +17,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -48,18 +52,22 @@ fun CollectionPrefsScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var selectedTab by remember { mutableIntStateOf(0) }
 
-    // Launcher for system folder picker (cover images path)
+    // Launcher for system folder picker (cover images folder).
+    // The folder is accessed through its content:// tree URI: keeping a
+    // persistable read grant avoids any storage permission.
+    val context = LocalContext.current
     val folderLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocumentTree()
     ) { treeUri ->
         if (treeUri != null) {
-            val path = treeUri.path?.let { p ->
-                when {
-                    p.contains("primary:") -> "/storage/emulated/0/${p.substringAfter("primary:")}"
-                    else -> p
-                }
+            try {
+                context.contentResolver.takePersistableUriPermission(
+                    treeUri, Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            } catch (e: SecurityException) {
+                android.util.Log.w("CollectionPrefs", "Persistable grant refused: ${e.message}")
             }
-            viewModel.setImageBasePath(path)
+            viewModel.setImageBasePath(treeUri.toString())
         }
     }
 
@@ -322,8 +330,21 @@ private fun ImagesTab(
     viewModel: CollectionPrefsViewModel,
     onPickFolder: () -> Unit
 ) {
-    var pathText by remember(uiState.imageBasePath) {
-        mutableStateOf(uiState.imageBasePath ?: "")
+    val context = LocalContext.current
+    val base    = uiState.imageBasePath
+
+    // Folder status:
+    //  - content:// URI → OK if we still hold the persistable read grant
+    //  - legacy absolute path → must be picked again (no storage permission any more)
+    val isTreeUri = base?.startsWith("content://") == true
+    val accessible = remember(base) {
+        when {
+            base.isNullOrBlank() -> false
+            isTreeUri -> context.contentResolver.persistedUriPermissions.any {
+                it.uri.toString() == base && it.isReadPermission
+            }
+            else -> java.io.File(base).canRead()
+        }
     }
 
     Column(
@@ -336,13 +357,23 @@ private fun ImagesTab(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         OutlinedTextField(
-            value         = pathText,
-            onValueChange = { pathText = it; viewModel.setImageBasePath(it.ifBlank { null }) },
+            value         = displayFolder(base),
+            onValueChange = {},
+            readOnly      = true,
             label         = { Text(stringResource(R.string.image_path_hint)) },
             modifier      = Modifier.fillMaxWidth(),
             singleLine    = true,
-            trailingIcon  = if (pathText.isNotBlank()) ({
-                IconButton(onClick = { pathText = ""; viewModel.setImageBasePath(null) }) {
+            trailingIcon  = if (!base.isNullOrBlank()) ({
+                IconButton(onClick = {
+                    if (isTreeUri) {
+                        try {
+                            context.contentResolver.releasePersistableUriPermission(
+                                Uri.parse(base), Intent.FLAG_GRANT_READ_URI_PERMISSION
+                            )
+                        } catch (_: SecurityException) { }
+                    }
+                    viewModel.setImageBasePath(null)
+                }) {
                     Icon(Icons.Default.Clear, "Clear")
                 }
             }) else null
@@ -352,27 +383,41 @@ private fun ImagesTab(
             Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.image_path_pick))
         }
-        if (pathText.isNotBlank()) {
-            val exists = remember(pathText) { java.io.File(pathText).exists() }
+        if (!base.isNullOrBlank()) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Icon(
-                    if (exists) Icons.Default.CheckCircle else Icons.Default.Warning,
+                    if (accessible) Icons.Default.CheckCircle else Icons.Default.Warning,
                     null,
-                    tint = if (exists) MaterialTheme.colorScheme.primary
+                    tint = if (accessible) MaterialTheme.colorScheme.primary
                            else MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(18.dp)
                 )
                 Text(
-                    text  = if (exists) stringResource(R.string.prefs_images_folder_ok)
-                            else stringResource(R.string.prefs_images_folder_not_found),
+                    text  = when {
+                        accessible -> stringResource(R.string.prefs_images_folder_ok)
+                        isTreeUri  -> stringResource(R.string.prefs_images_folder_not_found)
+                        else       -> stringResource(R.string.prefs_images_folder_repick)
+                    },
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (exists) MaterialTheme.colorScheme.primary
+                    color = if (accessible) MaterialTheme.colorScheme.primary
                             else MaterialTheme.colorScheme.error
                 )
             }
         }
+    }
+}
+
+/** Human-readable folder name: "primary:Download/BD_files" → "Download/BD_files". */
+private fun displayFolder(base: String?): String {
+    if (base.isNullOrBlank()) return ""
+    if (!base.startsWith("content://")) return base
+    return try {
+        val docId = DocumentsContract.getTreeDocumentId(Uri.parse(base))
+        docId.substringAfter(':', docId)
+    } catch (_: Exception) {
+        base
     }
 }

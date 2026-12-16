@@ -466,12 +466,13 @@ fun RatingStars(rating: Float, maxRating: Int = 5, size: Dp = 16.dp) {
  * Unified Tellico image component.
  *
  * Automatically picks the source based on availability:
- * 1. If imageBasePath != null → external file system image (tellicofile://)
+ * 1. If imageBasePath != null → image in the external _files folder (tellicoext://),
+ *    falling back to the copy embedded in Room if it cannot be read
  * 2. Otherwise → image embedded in Room (tellico://)
  *
  * @param imageId      Image filename (e.g. "abc123.jpeg")
  * @param collectionId Collection ID (for Room lookup)
- * @param imageBasePath Absolute path to the external _files directory, or null
+ * @param imageBasePath content:// tree URI (or legacy absolute path) of the _files folder, or null
  */
 @Composable
 fun TellicoImage(
@@ -484,16 +485,10 @@ fun TellicoImage(
 ) {
     if (imageId.isBlank()) return
 
-    val model = if (imageBasePath != null) {
-        // External image: tellicofile:///absolute/path/to/_files/imageId
-        "tellicofile://$imageBasePath/$imageId"
-    } else {
-        // Image embedded in Room database.
-        "tellico://$collectionId/$imageId"
+    // External folder (if configured) with fallback to the copy embedded in Room.
+    val model = remember(collectionId, imageId, imageBasePath) {
+        org.hyper_linux.tellicoviewer.util.TellicoImageFetcher.model(collectionId, imageId, imageBasePath)
     }
-
-    // Debug log.
-    android.util.Log.d("TellicoImage", "model=$model basePath=$imageBasePath")
 
     // SubcomposeAsyncImage allows Composables in the error/loading slots.
     coil.compose.SubcomposeAsyncImage(

@@ -60,8 +60,8 @@
     <string name="about_description">Visionneuse pour les fichiers de collection Tellico (.tc).\nSupporte livres, DVDs, musique, BDs et plus encore.</string>
 <!-- Configuration du répertoire d'images -->
     <string name="image_path_title">Dossier des couvertures</string>
-    <string name="image_path_description">Chemin vers le dossier contenant les images de couverture (répertoire _files situé à côté du fichier .tc).</string>
-    <string name="image_path_hint">Chemin (ex : /storage/emulated/0/Download/BD_files)</string>
+    <string name="image_path_description">Dossier contenant les images de couverture (répertoire _files situé à côté du fichier .tc). Choisissez-le avec le bouton ci-dessous : l\'application n\'aura accès qu\'à ce dossier.</string>
+    <string name="image_path_hint">Dossier sélectionné</string>
     <string name="image_path_pick">Choisir un dossier…</string>
 <!-- Écran de préférences unifié -->
     <string name="prefs_title">Préférences de la collection</string>
@@ -70,7 +70,8 @@
     <string name="prefs_tab_images">Images</string>
     <string name="prefs_widths_hint">Modifier les largeurs de colonnes (60–600 dp). Les changements sont appliqués au retour.</string>
     <string name="prefs_images_folder_ok">Dossier trouvé ✓</string>
-    <string name="prefs_images_folder_not_found">Dossier introuvable — vérifier le chemin</string>
+    <string name="prefs_images_folder_not_found">Dossier plus accessible — choisissez-le à nouveau</string>
+    <string name="prefs_images_folder_repick">Dossier défini par un chemin : choisissez-le à nouveau avec le bouton pour que l\'application puisse le lire</string>
     <string name="empty_collection_hint2">Appuyez sur + pour importer un fichier .tc</string>
     <!-- Sélecteur de langue -->
     <string name="language_choose">Choisir la langue</string>

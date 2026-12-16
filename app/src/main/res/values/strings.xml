@@ -81,8 +81,8 @@
     <string name="about_description">Viewer for Tellico collection files (.tc).\nSupports books, DVDs, music, comics and more.</string>
 <!-- Image path configuration -->
     <string name="image_path_title">Cover images folder</string>
-    <string name="image_path_description">Path to the folder containing cover images (_files directory next to the .tc file).</string>
-    <string name="image_path_hint">Folder path (e.g. /storage/emulated/0/Download/BD_files)</string>
+    <string name="image_path_description">Folder containing the cover images (the _files directory next to the .tc file). Choose it with the button below: the app only gets access to this folder.</string>
+    <string name="image_path_hint">Selected folder</string>
     <string name="image_path_pick">Browse for folder…</string>
 <!-- Unified preferences screen -->
     <string name="prefs_title">Collection preferences</string>
@@ -91,7 +91,8 @@
     <string name="prefs_tab_images">Images</string>
     <string name="prefs_widths_hint">Override column widths (60–600 dp). Changes apply immediately when you leave this screen.</string>
     <string name="prefs_images_folder_ok">Folder found ✓</string>
-    <string name="prefs_images_folder_not_found">Folder not found — check the path</string>
+    <string name="prefs_images_folder_not_found">Folder no longer accessible — choose it again</string>
+    <string name="prefs_images_folder_repick">Folder set by path: choose it again with the button so the app can read it</string>
     <string name="empty_collection_hint2">Tap the + button to import a .tc file</string>
     <!-- Language picker -->
     <string name="language_choose">Choose language</string>
