@@ -122,25 +122,18 @@ check_signing() {
 }
 
 # ---------------------------------------------------------------------------
-# Mise à jour des traductions (PO → strings.xml)
+# Mise à jour des fichiers PO (strings.xml → po/)
+# Les values-*/strings.xml sont la référence (committés, nécessaires au build
+# reproductible F-Droid) : on régénère les PO à partir d'eux, jamais l'inverse,
+# pour ne pas modifier les ressources compilées dans l'APK.
 # ---------------------------------------------------------------------------
 update_translations() {
-    log_info "Mise à jour des traductions..."
-    if command -v po2android &>/dev/null; then
-        for po_file in "$PROJECT_DIR/po"/*.po; do
-            lang=$(basename "$po_file" .po)
-            target="$PROJECT_DIR/app/src/main/res/values-${lang}/strings.xml"
-            mkdir -p "$(dirname "$target")"
-            po2android --progress=none \
-                -i "$po_file" \
-                -t "$PROJECT_DIR/app/src/main/res/values/strings.xml" \
-                -o "$target" 2>/dev/null && \
-                log_ok "Traduction $lang générée" || \
-                log_warn "Échec traduction $lang (po2android requis)"
-        done
+    log_info "Mise à jour des fichiers PO..."
+    if command -v python3 &>/dev/null; then
+        python3 "$SCRIPT_DIR/strings2po.py" && log_ok "po/ à jour" \
+            || log_warn "Échec de la mise à jour de po/"
     else
-        log_warn "translate-toolkit non installé — traductions PO ignorées"
-        log_warn "Installer : pip install translate-toolkit"
+        log_warn "python3 introuvable — po/ non mis à jour"
     fi
 }
 

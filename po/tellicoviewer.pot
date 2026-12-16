@@ -1,29 +1,11 @@
 # TellicoViewer - Fichier de traduction (template PO)
-# Ce fichier est le template source (msgid = anglais, msgstr vide).
-# Les traducteurs remplissent msgstr dans leur langue.
-#
-# WORKFLOW TRANSIFEX :
-# 1. Ce fichier .pot est uploadé sur Transifex comme "source resource"
-# 2. Les traducteurs travaillent sur l'interface Transifex
-# 3. On télécharge les .po complétés avec : tx pull -a
-# 4. On les convertit en strings.xml Android avec :
-#    po2android --progress=none -i po/fr.po -t app/src/main/res/values/strings.xml \
-#               -o app/src/main/res/values-fr/strings.xml
-#
-# OUTIL : translate-toolkit (pip install translate-toolkit)
-# ALTERNATIVE : utiliser le plugin Gradle "android-resource-translator"
+# Ce fichier est généré par scripts/strings2po.py à partir de
+# app/src/main/res/values/strings.xml : ne pas l'éditer à la main.
 #
 # msgctxt est l'identifiant du string (correspond au name= dans strings.xml)
-
 msgid ""
 msgstr ""
-"Project-Id-Version: TellicoViewer 1.0.0\n"
-"Report-Msgid-Bugs-To: https://codeberg.org/tellicoviewer/issues\n"
-"POT-Creation-Date: 2024-01-01 00:00+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Project-Id-Version: TellicoViewer\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -57,7 +39,7 @@ msgid "Collections"
 msgstr ""
 
 msgctxt "no_collections"
-msgid "No collection yet.\\nImport a .tc file to start."
+msgid "No collection yet.\nImport a .tc file to start."
 msgstr ""
 
 msgctxt "delete"
@@ -82,6 +64,14 @@ msgstr ""
 
 msgctxt "collection_type_music"
 msgid "Music"
+msgstr ""
+
+msgctxt "collection_type_coins"
+msgid "Coins"
+msgstr ""
+
+msgctxt "collection_type_stamps"
+msgid "Stamps"
 msgstr ""
 
 msgctxt "collection_type_wines"
@@ -132,6 +122,10 @@ msgctxt "cancel"
 msgid "Cancel"
 msgstr ""
 
+msgctxt "clear_filter"
+msgid "Clear filter"
+msgstr ""
+
 msgctxt "importing"
 msgid "Importing…"
 msgstr ""
@@ -148,6 +142,10 @@ msgctxt "detail_title"
 msgid "Details"
 msgstr ""
 
+msgctxt "no_cover"
+msgid "No cover"
+msgstr ""
+
 msgctxt "sync_title"
 msgid "Wi-Fi Synchronization"
 msgstr ""
@@ -160,12 +158,24 @@ msgctxt "sync_stopped"
 msgid "Server stopped"
 msgstr ""
 
+msgctxt "sync_error"
+msgid "Server error"
+msgstr ""
+
 msgctxt "start_server"
 msgid "Start server"
 msgstr ""
 
 msgctxt "stop_server"
 msgid "Stop server"
+msgstr ""
+
+msgctxt "imported_files"
+msgid "Imported files"
+msgstr ""
+
+msgctxt "sync_instructions_title"
+msgid "How to synchronize"
 msgstr ""
 
 msgctxt "sync_step1"
@@ -182,4 +192,110 @@ msgstr ""
 
 msgctxt "sync_step4"
 msgid "Upload your .tc file from the web interface"
+msgstr ""
+
+msgctxt "field_config_title"
+msgid "Configure columns"
+msgstr ""
+
+msgctxt "field_config_reset"
+msgid "Reset to defaults"
+msgstr ""
+
+msgctxt "field_config_save"
+msgid "Save"
+msgstr ""
+
+msgctxt "field_config_show_all"
+msgid "Show all"
+msgstr ""
+
+msgctxt "field_config_hide_all"
+msgid "Hide all"
+msgstr ""
+
+#, c-format
+msgctxt "field_config_visible_count"
+msgid "%1$d of %2$d columns visible"
+msgstr ""
+
+msgctxt "about_title"
+msgid "About"
+msgstr ""
+
+#, c-format
+msgctxt "about_version"
+msgid "Version %1$s"
+msgstr ""
+
+msgctxt "about_description"
+msgid "Viewer for Tellico collection files (.tc).\nSupports books, DVDs, music, comics and more."
+msgstr ""
+
+msgctxt "image_path_title"
+msgid "Cover images folder"
+msgstr ""
+
+msgctxt "image_path_description"
+msgid "Folder containing the cover images (the _files directory next to the .tc file). Choose it with the button below: the app only gets access to this folder."
+msgstr ""
+
+msgctxt "image_path_hint"
+msgid "Selected folder"
+msgstr ""
+
+msgctxt "image_path_pick"
+msgid "Browse for folder…"
+msgstr ""
+
+msgctxt "prefs_title"
+msgid "Collection preferences"
+msgstr ""
+
+msgctxt "prefs_tab_columns"
+msgid "Columns"
+msgstr ""
+
+msgctxt "prefs_tab_widths"
+msgid "Widths"
+msgstr ""
+
+msgctxt "prefs_tab_images"
+msgid "Images"
+msgstr ""
+
+msgctxt "prefs_widths_hint"
+msgid "Override column widths (60–600 dp). Changes apply immediately when you leave this screen."
+msgstr ""
+
+msgctxt "prefs_images_folder_ok"
+msgid "Folder found ✓"
+msgstr ""
+
+msgctxt "prefs_images_folder_not_found"
+msgid "Folder no longer accessible — choose it again"
+msgstr ""
+
+msgctxt "prefs_images_folder_repick"
+msgid "Folder set by path: choose it again with the button so the app can read it"
+msgstr ""
+
+msgctxt "empty_collection_hint2"
+msgid "Tap the + button to import a .tc file"
+msgstr ""
+
+msgctxt "language_choose"
+msgid "Choose language"
+msgstr ""
+
+msgctxt "language_flag"
+msgid "🌐"
+msgstr ""
+
+msgctxt "sort_error"
+msgid "Sort failed on this field. Tap Reset to return to default order."
+msgstr ""
+
+msgctxt "sort_reset"
+msgid "Reset sort"
 msgstr ""

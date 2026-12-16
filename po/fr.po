@@ -1,12 +1,10 @@
-# TellicoViewer - Traduction française
-# Copyright (C) 2024 TellicoViewer Contributors
+# TellicoViewer - Traduction fr
 # This file is distributed under the same license as the TellicoViewer package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Généré par scripts/strings2po.py à partir de values/strings.xml et
+# values-fr/strings.xml.
 msgid ""
 msgstr ""
-"Project-Id-Version: TellicoViewer 1.0.0\n"
-"PO-Revision-Date: 2024-01-01 00:00+0100\n"
-"Language-Team: French\n"
+"Project-Id-Version: TellicoViewer\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -42,8 +40,8 @@ msgid "Collections"
 msgstr "Collections"
 
 msgctxt "no_collections"
-msgid "No collection yet.\\nImport a .tc file to start."
-msgstr "Aucune collection.\\nImportez un fichier .tc pour commencer."
+msgid "No collection yet.\nImport a .tc file to start."
+msgstr "Aucune collection.\nImportez un fichier .tc pour commencer."
 
 msgctxt "delete"
 msgid "Delete"
@@ -68,6 +66,14 @@ msgstr "Vidéos"
 msgctxt "collection_type_music"
 msgid "Music"
 msgstr "Musique"
+
+msgctxt "collection_type_coins"
+msgid "Coins"
+msgstr "Monnaies"
+
+msgctxt "collection_type_stamps"
+msgid "Stamps"
+msgstr "Timbres"
 
 msgctxt "collection_type_wines"
 msgid "Wines"
@@ -117,6 +123,10 @@ msgctxt "cancel"
 msgid "Cancel"
 msgstr "Annuler"
 
+msgctxt "clear_filter"
+msgid "Clear filter"
+msgstr "Effacer le filtre"
+
 msgctxt "importing"
 msgid "Importing…"
 msgstr "Import en cours…"
@@ -133,6 +143,10 @@ msgctxt "detail_title"
 msgid "Details"
 msgstr "Détails"
 
+msgctxt "no_cover"
+msgid "No cover"
+msgstr "Pas de couverture"
+
 msgctxt "sync_title"
 msgid "Wi-Fi Synchronization"
 msgstr "Synchronisation Wi-Fi"
@@ -145,6 +159,10 @@ msgctxt "sync_stopped"
 msgid "Server stopped"
 msgstr "Serveur arrêté"
 
+msgctxt "sync_error"
+msgid "Server error"
+msgstr "Erreur serveur"
+
 msgctxt "start_server"
 msgid "Start server"
 msgstr "Démarrer le serveur"
@@ -152,6 +170,14 @@ msgstr "Démarrer le serveur"
 msgctxt "stop_server"
 msgid "Stop server"
 msgstr "Arrêter le serveur"
+
+msgctxt "imported_files"
+msgid "Imported files"
+msgstr "Fichiers importés"
+
+msgctxt "sync_instructions_title"
+msgid "How to synchronize"
+msgstr "Comment synchroniser"
 
 msgctxt "sync_step1"
 msgid "Connect PC and phone to the same Wi-Fi network"
@@ -168,3 +194,109 @@ msgstr "Ouvrez l'URL affichée dans le navigateur de votre PC"
 msgctxt "sync_step4"
 msgid "Upload your .tc file from the web interface"
 msgstr "Uploadez votre fichier .tc depuis l'interface web"
+
+msgctxt "field_config_title"
+msgid "Configure columns"
+msgstr "Configurer les colonnes"
+
+msgctxt "field_config_reset"
+msgid "Reset to defaults"
+msgstr "Réinitialiser"
+
+msgctxt "field_config_save"
+msgid "Save"
+msgstr "Enregistrer"
+
+msgctxt "field_config_show_all"
+msgid "Show all"
+msgstr "Tout afficher"
+
+msgctxt "field_config_hide_all"
+msgid "Hide all"
+msgstr "Tout masquer"
+
+#, c-format
+msgctxt "field_config_visible_count"
+msgid "%1$d of %2$d columns visible"
+msgstr "%1$d colonne(s) sur %2$d visible(s)"
+
+msgctxt "about_title"
+msgid "About"
+msgstr "À propos"
+
+#, c-format
+msgctxt "about_version"
+msgid "Version %1$s"
+msgstr "Version %1$s"
+
+msgctxt "about_description"
+msgid "Viewer for Tellico collection files (.tc).\nSupports books, DVDs, music, comics and more."
+msgstr "Visionneuse pour les fichiers de collection Tellico (.tc).\nSupporte livres, DVDs, musique, BDs et plus encore."
+
+msgctxt "image_path_title"
+msgid "Cover images folder"
+msgstr "Dossier des couvertures"
+
+msgctxt "image_path_description"
+msgid "Folder containing the cover images (the _files directory next to the .tc file). Choose it with the button below: the app only gets access to this folder."
+msgstr "Dossier contenant les images de couverture (répertoire _files situé à côté du fichier .tc). Choisissez-le avec le bouton ci-dessous : l'application n'aura accès qu'à ce dossier."
+
+msgctxt "image_path_hint"
+msgid "Selected folder"
+msgstr "Dossier sélectionné"
+
+msgctxt "image_path_pick"
+msgid "Browse for folder…"
+msgstr "Choisir un dossier…"
+
+msgctxt "prefs_title"
+msgid "Collection preferences"
+msgstr "Préférences de la collection"
+
+msgctxt "prefs_tab_columns"
+msgid "Columns"
+msgstr "Colonnes"
+
+msgctxt "prefs_tab_widths"
+msgid "Widths"
+msgstr "Largeurs"
+
+msgctxt "prefs_tab_images"
+msgid "Images"
+msgstr "Images"
+
+msgctxt "prefs_widths_hint"
+msgid "Override column widths (60–600 dp). Changes apply immediately when you leave this screen."
+msgstr "Modifier les largeurs de colonnes (60–600 dp). Les changements sont appliqués au retour."
+
+msgctxt "prefs_images_folder_ok"
+msgid "Folder found ✓"
+msgstr "Dossier trouvé ✓"
+
+msgctxt "prefs_images_folder_not_found"
+msgid "Folder no longer accessible — choose it again"
+msgstr "Dossier plus accessible — choisissez-le à nouveau"
+
+msgctxt "prefs_images_folder_repick"
+msgid "Folder set by path: choose it again with the button so the app can read it"
+msgstr "Dossier défini par un chemin : choisissez-le à nouveau avec le bouton pour que l'application puisse le lire"
+
+msgctxt "empty_collection_hint2"
+msgid "Tap the + button to import a .tc file"
+msgstr "Appuyez sur + pour importer un fichier .tc"
+
+msgctxt "language_choose"
+msgid "Choose language"
+msgstr "Choisir la langue"
+
+msgctxt "language_flag"
+msgid "🌐"
+msgstr "🌐"
+
+msgctxt "sort_error"
+msgid "Sort failed on this field. Tap Reset to return to default order."
+msgstr "Tri impossible sur ce champ. Appuyez sur Réinitialiser pour revenir à l'ordre par défaut."
+
+msgctxt "sort_reset"
+msgid "Reset sort"
+msgstr "Réinitialiser le tri"
